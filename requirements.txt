@@ -1,0 +1,9 @@
+psutil>=5.9,<8
+WMI>=1.5.1; platform_system == "Windows"
+pywin32>=306; platform_system == "Windows"
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+xgboost>=2.1,<4
+shap>=0.46,<1

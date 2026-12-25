@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batterysense-ai"
+version = "0.1.0"
+description = "Local-first Phase 1 battery and system monitoring foundation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "psutil>=5.9,<8",
+    "WMI>=1.5.1; platform_system == 'Windows'",
+    "pywin32>=306; platform_system == 'Windows'",
+    "pandas>=2.2,<4",
+    "matplotlib>=3.9,<4",
+    "scikit-learn>=1.5,<2",
+    "joblib>=1.4,<2",
+    "xgboost>=2.1,<4",
+    "shap>=0.46,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ipykernel>=6.29,<8"]
+
+[project.scripts]
+batterysense = "batterysense.cli:main"
+batterysense-preprocess = "batterysense.preprocessing.cli:main"
+batterysense-train = "batterysense.ml.cli:train_main"
+batterysense-analyze = "batterysense.ml.cli:analyze_main"
+batterysense-advise = "batterysense.recommendations.cli:main"
+batterysense-api = "batterysense.api.server:main"
+batterysense-desktop = "batterysense.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

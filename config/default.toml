@@ -1,0 +1,20 @@
+[monitoring]
+interval_seconds = 30
+static_refresh_seconds = 300
+
+[ml]
+# Target low-charge SOC (%) for runtime prediction/estimation (0 to 50).
+discharge_endpoint_percent = 5.0
+# Minimum SOC drop (%) in a contiguous discharge segment to compute a partial-session estimate.
+min_partial_soc_drop_percent = 5.0
+# Automatically retrain personalized models during one-click analysis when new data arrives.
+auto_retrain = true
+min_new_rows_for_retrain = 10
+
+[storage]
+# Empty means %LOCALAPPDATA%/BatterySense/batterysense.sqlite3.
+database_path = ""
+retention_days = 90
+
+[logging]
+level = "INFO"

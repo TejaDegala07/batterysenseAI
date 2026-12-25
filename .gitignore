@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.dist/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# Test and tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local application data and logs
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.log
+logs/
+data/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Trained local model artifacts and runtime state
+*.joblib
+alerts_state.json
+reports_history.json
+ui_settings.json
+training_state.json
+model_evaluation_report.json
